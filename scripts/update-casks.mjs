@@ -16,6 +16,20 @@ if (process.env.GITHUB_TOKEN) {
 
 const projects = [
   {
+    repository: "apoorvdarshan/dot-bridge",
+    cask: "Casks/dot-bridge.rb",
+    assets() {
+      return { universal: "dot-bridge-macos.zip" };
+    },
+    update(content, version, digests) {
+      return replaceOnce(
+        replaceOnce(content, /version "[^"]+"/, `version "${version}"`),
+        /sha256 "[a-f0-9]{64}"/,
+        `sha256 "${digests.universal}"`,
+      );
+    },
+  },
+  {
     repository: "apoorvdarshan/TetherShot",
     cask: "Casks/tethershot.rb",
     assets(version) {

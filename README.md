@@ -10,6 +10,7 @@ Install a package directly; Homebrew adds the tap automatically:
 ```bash
 brew install --cask apoorvdarshan/tap/tethershot
 brew install --cask apoorvdarshan/tap/browser-cookie-bridge
+brew install --cask apoorvdarshan/tap/dot-bridge
 ```
 
 The Casks install their application into `/Applications` and use immutable
@@ -22,7 +23,8 @@ brew update
 brew upgrade --cask --greedy tethershot browser-cookie-bridge
 ```
 
-The apps also include their own signed update checkers. Homebrew marks them as
+To upgrade dot-bridge, run `brew upgrade --cask dot-bridge`.
+TetherShot and Browser Cookie Bridge also include their own signed update checkers. Homebrew marks them as
 self-updating Casks, so `--greedy` includes them in an explicit Homebrew
 upgrade.
 
