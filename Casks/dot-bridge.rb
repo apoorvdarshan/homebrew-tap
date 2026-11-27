@@ -4,12 +4,12 @@ cask "dot-bridge" do
 
   url "https://github.com/apoorvdarshan/dot-bridge/releases/download/v#{version}/dot-bridge-macos.zip"
   name "dot-bridge"
-  desc "Connect ChatGPT to local Mac tools through MCP"
+  desc "Connect ChatGPT to local tools through MCP"
   homepage "https://github.com/apoorvdarshan/dot-bridge"
 
-  depends_on macos: ">= :sequoia"
   depends_on formula: "cloudflared"
   depends_on formula: "node"
+  depends_on macos: :sequoia
 
   app "dot-bridge.app"
 
