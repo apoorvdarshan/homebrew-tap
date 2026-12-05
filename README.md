@@ -11,6 +11,7 @@ Install a package directly; Homebrew adds the tap automatically:
 brew install --cask apoorvdarshan/tap/tethershot
 brew install --cask apoorvdarshan/tap/browser-cookie-bridge
 brew install --cask apoorvdarshan/tap/dot-bridge
+brew install --cask apoorvdarshan/tap/coincide
 ```
 
 The Casks install their application into `/Applications` and use immutable
