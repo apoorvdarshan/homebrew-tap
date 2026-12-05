@@ -1,6 +1,6 @@
 cask "coincide" do
-  version "0.1.0"
-  sha256 "8a454dffc36096a92b8e3bd020ba3c1b2e8a59986a9b93dc9d76e0077bbd5110"
+  version "0.1.2"
+  sha256 "fdcddb180bebb3d02fc19cc0ea480b4cb113ec6109dde45070f6661e6117ef93"
 
   url "https://github.com/apoorvdarshan/coincide/releases/download/v#{version}/Coincide-#{version}.dmg"
   name "Coincide"
@@ -12,6 +12,7 @@ cask "coincide" do
     strategy :github_latest
   end
 
+  auto_updates true
   depends_on macos: :tahoe
 
   app "Coincide.app"
