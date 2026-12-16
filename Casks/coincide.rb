@@ -1,6 +1,6 @@
 cask "coincide" do
-  version "0.1.7"
-  sha256 "f4dd18589c450fbbb11c7726342a4e30d866baf070d5523be12df47551f74547"
+  version "0.1.8"
+  sha256 "21196f5535ba33010c822570e65f2d04b7a2ddf3eca76bc29453007cfab6b686"
 
   url "https://github.com/apoorvdarshan/coincide/releases/download/v#{version}/Coincide-#{version}.dmg"
   name "Coincide"
