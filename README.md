@@ -45,8 +45,8 @@ brew uninstall --zap --cask browser-cookie-bridge
 ## Maintenance
 
 The tap checks upstream GitHub releases every six hours and updates Cask
-versions and SHA-256 digests when a stable release changes. Every push is
-audited with Homebrew's style, audit, and livecheck checks.
+versions and SHA-256 digests when a stable release changes. Run **Audit Homebrew Packages**
+manually in GitHub Actions to check style, audit results, and livecheck.
 
 - [TetherShot](https://github.com/apoorvdarshan/TetherShot)
 - [Browser Cookie Bridge](https://github.com/apoorvdarshan/browser-cookie-bridge)
