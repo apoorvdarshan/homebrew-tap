@@ -1,52 +1,49 @@
-# Apoorv Darshan's Homebrew Tap
+# Apoorv Darshan’s Homebrew tap
 
-Homebrew packages for open-source apps and tools by
-[Apoorv Darshan](https://github.com/apoorvdarshan).
+Install and update [Apoorv Darshan’s](https://github.com/apoorvdarshan) open-source Mac apps with [Homebrew](https://brew.sh/). Pick an app and run its command in Terminal. Homebrew adds the tap automatically.
 
-## Install
+| App | Minimum macOS | Install |
+| --- | --- | --- |
+| [TetherShot](https://github.com/apoorvdarshan/TetherShot) — capture iPhone screenshots | 14 Sonoma | `brew install --cask apoorvdarshan/tap/tethershot` |
+| [Browser Cookie Bridge](https://github.com/apoorvdarshan/browser-cookie-bridge) — transfer cookies and signed-in sessions locally | 13 Ventura | `brew install --cask apoorvdarshan/tap/browser-cookie-bridge` |
+| [dot-bridge](https://github.com/apoorvdarshan/dot-bridge) — connect ChatGPT to local tools through MCP | 15 Sequoia | `brew install --cask apoorvdarshan/tap/dot-bridge` |
+| [Coincide](https://github.com/apoorvdarshan/coincide) — filter spam in Apple Mail with AI | 26 Tahoe | `brew install --cask apoorvdarshan/tap/coincide` |
 
-Install a package directly; Homebrew adds the tap automatically:
+Homebrew verifies each GitHub release download against the SHA-256 checksum in its [cask](Casks) and installs the app in `/Applications` by default.
 
-```bash
-brew install --cask apoorvdarshan/tap/tethershot
-brew install --cask apoorvdarshan/tap/browser-cookie-bridge
-brew install --cask apoorvdarshan/tap/dot-bridge
-brew install --cask apoorvdarshan/tap/coincide
-```
-
-The Casks install their application into `/Applications` and use immutable
-GitHub Release assets with SHA-256 verification.
+- **dot-bridge:** Homebrew also installs `node` and `cloudflared` if needed.
+- **Coincide:** Open Mail, choose **Mail → Settings → Extensions**, and select **Coincide** to start filtering.
 
 ## Upgrade
 
+Run `brew update` first. For dot-bridge, use `brew upgrade --cask dot-bridge`.
+
+Homebrew normally skips self-updating apps. To upgrade one through Homebrew, use `--greedy` with its cask name:
+
 ```bash
-brew update
-brew upgrade --cask --greedy tethershot browser-cookie-bridge
+brew upgrade --cask --greedy tethershot
 ```
 
-To upgrade dot-bridge, run `brew upgrade --cask dot-bridge`.
-TetherShot and Browser Cookie Bridge also include their own signed update checkers. Homebrew marks them as
-self-updating Casks, so `--greedy` includes them in an explicit Homebrew
-upgrade.
+The same command works with `browser-cookie-bridge` or `coincide` in place of `tethershot`. TetherShot and Browser Cookie Bridge also have built-in signed update checkers.
 
 ## Uninstall
+
+To remove the app and keep its preferences:
 
 ```bash
 brew uninstall --cask tethershot
 ```
 
-Use `--zap` only when you also want to remove local preferences and support
-files:
+**Use `--zap` only if you also want to remove local data.** For example, this removes Browser Cookie Bridge along with its preferences, support files, and login agents:
 
 ```bash
 brew uninstall --zap --cask browser-cookie-bridge
 ```
 
-## Maintenance
+## Tap maintenance
 
-The tap checks upstream GitHub releases every six hours and updates Cask
-versions and SHA-256 digests when a stable release changes. Run **Audit Homebrew Packages**
-manually in GitHub Actions to check style, audit results, and livecheck.
+Every six hours, [Update Homebrew Packages](.github/workflows/update-casks.yml) checks stable GitHub releases for TetherShot, Browser Cookie Bridge, and dot-bridge. It commits changed versions and SHA-256 checksums to the tap.
 
-- [TetherShot](https://github.com/apoorvdarshan/TetherShot)
-- [Browser Cookie Bridge](https://github.com/apoorvdarshan/browser-cookie-bridge)
+Run [Audit Homebrew Packages](.github/workflows/audit.yml) manually in GitHub Actions for style checks, strict audits, and livecheck. Both workflows currently cover the same three casks; Coincide is outside their scope.
+
+The tap is available under the [MIT License](LICENSE).
