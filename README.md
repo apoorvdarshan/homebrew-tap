@@ -21,11 +21,11 @@ GitHub Release assets with SHA-256 verification.
 
 ```bash
 brew update
-brew upgrade --cask --greedy tethershot browser-cookie-bridge
+brew upgrade --cask --greedy tethershot browser-cookie-bridge coincide
 ```
 
 To upgrade dot-bridge, run `brew upgrade --cask dot-bridge`.
-TetherShot and Browser Cookie Bridge also include their own signed update checkers. Homebrew marks them as
+TetherShot, Browser Cookie Bridge and Coincide also include their own signed update checkers. Homebrew marks them as
 self-updating Casks, so `--greedy` includes them in an explicit Homebrew
 upgrade.
 
@@ -47,6 +47,16 @@ brew uninstall --zap --cask browser-cookie-bridge
 The tap checks upstream GitHub releases every six hours and updates Cask
 versions and SHA-256 digests when a stable release changes. Run **Audit Homebrew Packages**
 manually in GitHub Actions to check style, audit results, and livecheck.
+To update one package immediately, run **Update Homebrew Packages** with
+its cask name. The updater refuses downgrades and checksum changes for
+an existing version. Investigate those changes before editing a cask.
 
 - [TetherShot](https://github.com/apoorvdarshan/TetherShot)
 - [Browser Cookie Bridge](https://github.com/apoorvdarshan/browser-cookie-bridge)
+
+Coincide and dot-bridge also import `scripts/mac-release.mjs` from this checkout
+for their local maintainer commands. This helper runs only when a maintainer
+invokes an app's release script. See the release instructions in each app:
+
+- [Coincide](https://github.com/apoorvdarshan/coincide/blob/main/scripts/RELEASE.md)
+- [dot-bridge](https://github.com/apoorvdarshan/dot-bridge/blob/master/scripts/RELEASE.md)

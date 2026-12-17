@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "23 */6 * * *"
   workflow_dispatch:
+    inputs:
+      cask:
+        description: Update a single cask (leave empty for all)
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -27,6 +32,7 @@ jobs:
       - name: Update versions and checksums
         run: node scripts/update-casks.mjs
         env:
+          CASK: ${{ inputs.cask }}
           GITHUB_TOKEN: ${{ github.token }}
 
       - name: Commit updates

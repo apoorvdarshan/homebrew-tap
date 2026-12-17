@@ -16,18 +16,20 @@ if (process.env.GITHUB_TOKEN) {
 
 const projects = [
   {
+    repository: "apoorvdarshan/coincide",
+    cask: "Casks/coincide.rb",
+    assets(version) {
+      return { universal: `Coincide-${version}.dmg` };
+    },
+    update: updateUniversal,
+  },
+  {
     repository: "apoorvdarshan/dot-bridge",
     cask: "Casks/dot-bridge.rb",
     assets() {
       return { universal: "dot-bridge-macos.zip" };
     },
-    update(content, version, digests) {
-      return replaceOnce(
-        replaceOnce(content, /version "[^"]+"/, `version "${version}"`),
-        /sha256 "[a-f0-9]{64}"/,
-        `sha256 "${digests.universal}"`,
-      );
-    },
+    update: updateUniversal,
   },
   {
     repository: "apoorvdarshan/TetherShot",
@@ -37,13 +39,7 @@ const projects = [
         universal: `TetherShot-${version}-universal.dmg`,
       };
     },
-    update(content, version, digests) {
-      return replaceOnce(
-        replaceOnce(content, /version "[^"]+"/, `version "${version}"`),
-        /sha256 "[a-f0-9]{64}"/,
-        `sha256 "${digests.universal}"`,
-      );
-    },
+    update: updateUniversal,
   },
   {
     repository: "apoorvdarshan/browser-cookie-bridge",
@@ -64,9 +60,20 @@ const projects = [
   },
 ];
 
+function updateUniversal(content, version, digests) {
+  return replaceOnce(
+    replaceOnce(content, /version "[^"]+"/, `version "${version}"`),
+    /sha256 "[a-f0-9]{64}"/,
+    `sha256 "${digests.universal}"`,
+  );
+}
+
+const filter = process.env.CASK;
+const selected = projects.filter(p => !filter || p.cask === `Casks/${filter}.rb`);
+if (!selected.length) throw new Error("Unknown cask");
 let changed = false;
 
-for (const project of projects) {
+for (const project of selected) {
   const release = await getJSON(
     `https://api.github.com/repos/${project.repository}/releases/latest`,
   );
@@ -89,6 +96,13 @@ for (const project of projects) {
   const caskPath = resolve(root, project.cask);
   const before = await readFile(caskPath, "utf8");
   const after = project.update(before, version, digests);
+  const current = before.match(/version "([0-9]+\.[0-9]+\.[0-9]+)"/)?.[1];
+  if (!current || current.localeCompare(version, "en", { numeric: true }) > 0) {
+    throw new Error(`Refusing to downgrade ${project.cask} from ${current} to ${version}`);
+  }
+  if (after !== before && current === version) {
+    throw new Error(`Release checksum changed for ${project.cask} ${version}; inspect manually`);
+  }
   if (after !== before) {
     await writeFile(caskPath, after);
     changed = true;
