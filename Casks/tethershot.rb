@@ -1,6 +1,6 @@
 cask "tethershot" do
-  version "1.0.23"
-  sha256 "254f949782fc43759fe66def3d4584a7b3bec9da5b90074132051af6e820596f"
+  version "1.0.24"
+  sha256 "808c59f8abf480a340da44b6a731ce4eea4ed61f5a88113944190940902cc4ee"
 
   url "https://github.com/apoorvdarshan/TetherShot/releases/download/v#{version}/TetherShot-#{version}-universal.dmg"
   name "TetherShot"
