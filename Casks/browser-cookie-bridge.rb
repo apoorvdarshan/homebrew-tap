@@ -1,9 +1,9 @@
 cask "browser-cookie-bridge" do
   arch arm: "arm64", intel: "x64"
 
-  version "1.6.0"
-  sha256 arm:   "2c248f85b8a5e2e1eee72e022ba8d3293f5214ad5005405ffeb90fd98053f29b",
-         intel: "392f535ae1c6f3f3f13154c86711a49c04bd98de14161bfefdb1d167852a909b"
+  version "1.7.0"
+  sha256 arm:   "b44762bf354d2fd39a926728810172f3dead8f707d7e90642413abf07c629dad",
+         intel: "4d634e014a027bcd3fd73b4dac128e48b2377c3d58a38761623a05984f6098c3"
 
   url "https://github.com/apoorvdarshan/browser-cookie-bridge/releases/download/v#{version}/Browser-Cookie-Bridge-#{arch}.dmg"
   name "Browser Cookie Bridge"
