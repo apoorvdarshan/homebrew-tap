@@ -13,7 +13,7 @@ class Macbook24x7Agents < Formula
   depends_on :macos
 
   def install
-    libexec.install "mac24x7", "install.sh", "uninstall.sh", "lid-display-off.sh", "lidwatch.plist.template"
+    libexec.install Dir["*"] - %w[LICENSE README.md]
     bin.write_exec_script libexec/"mac24x7"
   end
 
