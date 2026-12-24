@@ -23,16 +23,16 @@ jobs:
         run: brew trust apoorvdarshan/tap
 
       - name: Check cask style
-        run: brew style --cask apoorvdarshan/tap/tethershot apoorvdarshan/tap/browser-cookie-bridge apoorvdarshan/tap/dot-bridge apoorvdarshan/tap/coincide
+        run: brew style --cask apoorvdarshan/tap/tethershot apoorvdarshan/tap/browser-cookie-bridge apoorvdarshan/tap/dot-bridge apoorvdarshan/tap/coincide apoorvdarshan/tap/desktopworm
 
       - name: Audit casks
-        run: brew audit --strict --online --cask apoorvdarshan/tap/tethershot apoorvdarshan/tap/browser-cookie-bridge apoorvdarshan/tap/dot-bridge apoorvdarshan/tap/coincide
+        run: brew audit --strict --online --cask apoorvdarshan/tap/tethershot apoorvdarshan/tap/browser-cookie-bridge apoorvdarshan/tap/dot-bridge apoorvdarshan/tap/coincide apoorvdarshan/tap/desktopworm
 
       - name: Check latest releases
-        run: brew livecheck --cask apoorvdarshan/tap/tethershot apoorvdarshan/tap/browser-cookie-bridge apoorvdarshan/tap/dot-bridge apoorvdarshan/tap/coincide
+        run: brew livecheck --cask apoorvdarshan/tap/tethershot apoorvdarshan/tap/browser-cookie-bridge apoorvdarshan/tap/dot-bridge apoorvdarshan/tap/coincide apoorvdarshan/tap/desktopworm
 
       - name: Check formulae
         run: |
-          brew style apoorvdarshan/tap/macbook-24x7-agents
-          brew audit --strict --online --formula apoorvdarshan/tap/macbook-24x7-agents
-          brew livecheck --formula apoorvdarshan/tap/macbook-24x7-agents
+          brew style apoorvdarshan/tap/macbook-24x7-agents apoorvdarshan/tap/review-desk
+          brew audit --strict --online --formula apoorvdarshan/tap/macbook-24x7-agents apoorvdarshan/tap/review-desk
+          brew livecheck --formula apoorvdarshan/tap/macbook-24x7-agents apoorvdarshan/tap/review-desk

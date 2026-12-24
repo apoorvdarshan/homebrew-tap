@@ -12,8 +12,10 @@ brew install --cask apoorvdarshan/tap/tethershot
 brew install --cask apoorvdarshan/tap/browser-cookie-bridge
 brew install --cask apoorvdarshan/tap/dot-bridge
 brew install --cask apoorvdarshan/tap/coincide
+brew install --cask apoorvdarshan/tap/desktopworm
 brew install apoorvdarshan/tap/macbook-24x7-agents
 brew install apoorvdarshan/tap/hannya
+brew install apoorvdarshan/tap/review-desk
 ```
 
 The Casks install their application into `/Applications` and use immutable
@@ -29,7 +31,8 @@ brew update
 brew upgrade --cask --greedy tethershot browser-cookie-bridge coincide
 ```
 
-To upgrade dot-bridge, run `brew upgrade --cask dot-bridge`. For the 24x7 tool, run
+To upgrade dot-bridge or DesktopWorm, run `brew upgrade --cask dot-bridge desktopworm`.
+For Review desk, run `brew upgrade review-desk`. For the 24x7 tool, run
 `brew upgrade macbook-24x7-agents`, then `mac24x7 status`.
 TetherShot, Browser Cookie Bridge and Coincide also include their own signed update checkers. Homebrew marks them as
 self-updating Casks, so `--greedy` includes them in an explicit Homebrew
@@ -60,6 +63,8 @@ an existing version. Investigate those changes before editing a package.
 - [TetherShot](https://github.com/apoorvdarshan/TetherShot)
 - [Browser Cookie Bridge](https://github.com/apoorvdarshan/browser-cookie-bridge)
 - [MacBook 24x7 Agents](https://github.com/apoorvdarshan/macbook-24x7-agents)
+- [DesktopWorm](https://github.com/apoorvdarshan/DesktopWorm)
+- [Review desk](https://github.com/apoorvdarshan/review-desk)
 
 Coincide and dot-bridge also import `scripts/mac-release.mjs` from this checkout
 for their local maintainer commands. This helper runs only when a maintainer

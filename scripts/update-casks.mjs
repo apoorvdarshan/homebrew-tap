@@ -64,19 +64,39 @@ const projects = [
     assets(version) {
       return { archive: `macbook-24x7-agents-${version}.tar.gz` };
     },
-    update(content, version, digests) {
-      return replaceOnce(
-        replaceOnce(
-          content,
-          /releases\/download\/v[\d.]+\/macbook-24x7-agents-\d+\.\d+\.\d+\.tar\.gz/,
-          `releases/download/v${version}/macbook-24x7-agents-${version}.tar.gz`,
-        ),
-        /sha256 "[a-f0-9]{64}"/,
-        `sha256 "${digests.archive}"`,
-      );
+    update: updateFormula("macbook-24x7-agents"),
+  },
+  {
+    repository: "apoorvdarshan/review-desk",
+    recipe: "Formula/review-desk.rb",
+    assets(version) {
+      return { archive: `review_desk-${version}.tar.gz` };
     },
+    update: updateFormula("review_desk"),
+  },
+  {
+    repository: "apoorvdarshan/DesktopWorm",
+    recipe: "Casks/desktopworm.rb",
+    assets(version) {
+      return { universal: `DesktopWorm-v${version}-macOS-universal.zip` };
+    },
+    update: updateUniversal,
   },
 ];
+
+// A formula has its version only in the download URL.
+function updateFormula(name) {
+  return (content, version, digests) =>
+    replaceOnce(
+      replaceOnce(
+        content,
+        new RegExp(`releases/download/v[\\d.]+/${name}-\\d+\\.\\d+\\.\\d+\\.tar\\.gz`),
+        `releases/download/v${version}/${name}-${version}.tar.gz`,
+      ),
+      /sha256 "[a-f0-9]{64}"/,
+      `sha256 "${digests.archive}"`,
+    );
+}
 
 function updateUniversal(content, version, digests) {
   return replaceOnce(
