@@ -30,3 +30,9 @@ jobs:
 
       - name: Check latest releases
         run: brew livecheck --cask apoorvdarshan/tap/tethershot apoorvdarshan/tap/browser-cookie-bridge apoorvdarshan/tap/dot-bridge apoorvdarshan/tap/coincide
+
+      - name: Check formulae
+        run: |
+          brew style apoorvdarshan/tap/macbook-24x7-agents
+          brew audit --strict --online --formula apoorvdarshan/tap/macbook-24x7-agents
+          brew livecheck --formula apoorvdarshan/tap/macbook-24x7-agents

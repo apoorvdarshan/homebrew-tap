@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
+import { basename, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -17,7 +17,7 @@ if (process.env.GITHUB_TOKEN) {
 const projects = [
   {
     repository: "apoorvdarshan/coincide",
-    cask: "Casks/coincide.rb",
+    recipe: "Casks/coincide.rb",
     assets(version) {
       return { universal: `Coincide-${version}.dmg` };
     },
@@ -25,7 +25,7 @@ const projects = [
   },
   {
     repository: "apoorvdarshan/dot-bridge",
-    cask: "Casks/dot-bridge.rb",
+    recipe: "Casks/dot-bridge.rb",
     assets() {
       return { universal: "dot-bridge-macos.zip" };
     },
@@ -33,7 +33,7 @@ const projects = [
   },
   {
     repository: "apoorvdarshan/TetherShot",
-    cask: "Casks/tethershot.rb",
+    recipe: "Casks/tethershot.rb",
     assets(version) {
       return {
         universal: `TetherShot-${version}-universal.dmg`,
@@ -43,7 +43,7 @@ const projects = [
   },
   {
     repository: "apoorvdarshan/browser-cookie-bridge",
-    cask: "Casks/browser-cookie-bridge.rb",
+    recipe: "Casks/browser-cookie-bridge.rb",
     assets() {
       return {
         arm: "Browser-Cookie-Bridge-arm64.dmg",
@@ -58,6 +58,24 @@ const projects = [
       );
     },
   },
+  {
+    repository: "apoorvdarshan/macbook-24x7-agents",
+    recipe: "Formula/macbook-24x7-agents.rb",
+    assets(version) {
+      return { archive: `macbook-24x7-agents-${version}.tar.gz` };
+    },
+    update(content, version, digests) {
+      return replaceOnce(
+        replaceOnce(
+          content,
+          /releases\/download\/v[\d.]+\/macbook-24x7-agents-\d+\.\d+\.\d+\.tar\.gz/,
+          `releases/download/v${version}/macbook-24x7-agents-${version}.tar.gz`,
+        ),
+        /sha256 "[a-f0-9]{64}"/,
+        `sha256 "${digests.archive}"`,
+      );
+    },
+  },
 ];
 
 function updateUniversal(content, version, digests) {
@@ -69,8 +87,8 @@ function updateUniversal(content, version, digests) {
 }
 
 const filter = process.env.CASK;
-const selected = projects.filter(p => !filter || p.cask === `Casks/${filter}.rb`);
-if (!selected.length) throw new Error("Unknown cask");
+const selected = projects.filter(p => !filter || basename(p.recipe, ".rb") === filter);
+if (!selected.length) throw new Error("Unknown package");
 let changed = false;
 
 for (const project of selected) {
@@ -93,22 +111,25 @@ for (const project of selected) {
     digests[key] = await assetSHA256(asset);
   }
 
-  const caskPath = resolve(root, project.cask);
-  const before = await readFile(caskPath, "utf8");
+  const recipePath = resolve(root, project.recipe);
+  const before = await readFile(recipePath, "utf8");
   const after = project.update(before, version, digests);
-  const current = before.match(/version "([0-9]+\.[0-9]+\.[0-9]+)"/)?.[1];
+  // Casks declare a version; formulae only have it in the download URL.
+  const current = before.match(
+    /version "(\d+\.\d+\.\d+)"|releases\/download\/v(\d+\.\d+\.\d+)\//,
+  )?.slice(1).find(Boolean);
   if (!current || current.localeCompare(version, "en", { numeric: true }) > 0) {
-    throw new Error(`Refusing to downgrade ${project.cask} from ${current} to ${version}`);
+    throw new Error(`Refusing to downgrade ${project.recipe} from ${current} to ${version}`);
   }
   if (after !== before && current === version) {
-    throw new Error(`Release checksum changed for ${project.cask} ${version}; inspect manually`);
+    throw new Error(`Release checksum changed for ${project.recipe} ${version}; inspect manually`);
   }
   if (after !== before) {
-    await writeFile(caskPath, after);
+    await writeFile(recipePath, after);
     changed = true;
-    console.log(`Updated ${project.cask} to ${version}`);
+    console.log(`Updated ${project.recipe} to ${version}`);
   } else {
-    console.log(`${project.cask} is current at ${version}`);
+    console.log(`${project.recipe} is current at ${version}`);
   }
 }
 
@@ -147,7 +168,7 @@ async function streamSHA256(body) {
 
 function replaceOnce(content, pattern, replacement) {
   if (!pattern.test(content)) {
-    throw new Error(`Expected cask pattern was not found: ${pattern}`);
+    throw new Error(`Expected pattern was not found: ${pattern}`);
   }
   return content.replace(pattern, replacement);
 }

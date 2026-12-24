@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       cask:
-        description: Update a single cask (leave empty for all)
+        description: Update a single cask or formula (leave empty for all)
         required: false
         type: string
 
@@ -37,12 +37,12 @@ jobs:
 
       - name: Commit updates
         run: |
-          if git diff --quiet -- Casks; then
+          if git diff --quiet -- Casks Formula; then
             echo "Homebrew packages are already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Casks
+          git add Casks Formula
           git commit -m "chore: update Homebrew packages"
           git push
