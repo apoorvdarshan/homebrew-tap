@@ -13,6 +13,7 @@ brew install --cask apoorvdarshan/tap/browser-cookie-bridge
 brew install --cask apoorvdarshan/tap/dot-bridge
 brew install --cask apoorvdarshan/tap/coincide
 brew install apoorvdarshan/tap/macbook-24x7-agents
+brew install apoorvdarshan/tap/hannya
 ```
 
 The Casks install their application into `/Applications` and use immutable
