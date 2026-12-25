@@ -1,8 +1,8 @@
 class FudAi < Formula
   desc "Connect AI apps to the Fud AI calorie tracker on your phone"
   homepage "https://www.fud-ai.app/guides/connect-computer"
-  url "https://registry.npmjs.org/fud-ai/-/fud-ai-1.3.0.tgz"
-  sha256 "53a729abc95cdc7d9eb60eb783b74db838a68b690e2938d31335f0066b584897"
+  url "https://registry.npmjs.org/fud-ai/-/fud-ai-1.3.1.tgz"
+  sha256 "907486ebfc934aaacc40cc7f5bd989a62979de6f509b6fdf00af0389221bde18"
   license "MIT"
 
   depends_on "node"
