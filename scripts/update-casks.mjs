@@ -83,14 +83,24 @@ const projects = [
     update: updateUniversal,
   },
   {
+    // Its GitHub repository also has the phone apps' releases, so npm says which version is the latest.
     npm: "fud-ai",
     recipe: "Formula/fud-ai.rb",
+    sums: (version) => `https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v${version}/SHA256SUMS`,
     update(content, version, digests) {
-      return replaceOnce(
-        replaceOnce(content, /fud-ai-\d+\.\d+\.\d+\.tgz/, `fud-ai-${version}.tgz`),
-        /sha256 "[a-f0-9]{64}"/,
-        `sha256 "${digests.archive}"`,
-      );
+      let updated = replaceOnce(content, /version "[^"]+"/, `version "${version}"`);
+      for (const system of ["macos", "linux"]) {
+        for (const cpu of ["arm64", "x64"]) {
+          const file = `fud-ai-${system}-${cpu}.tar.gz`;
+          if (!digests[file]) throw new Error(`fud-ai ${version} has no checksum for ${file}`);
+          updated = replaceOnce(
+            updated,
+            new RegExp(`computer-v\\d+\\.\\d+\\.\\d+/${file.replaceAll(".", "\\.")}"(\\s+)sha256 "[a-f0-9]{64}"`),
+            `computer-v${version}/${file}"$1sha256 "${digests[file]}"`,
+          );
+        }
+      }
+      return updated;
     },
   },
 ];
@@ -124,7 +134,7 @@ let changed = false;
 
 for (const project of selected) {
   const { version, digests } = project.npm
-    ? await npmRelease(project.npm)
+    ? await npmRelease(project)
     : await githubRelease(project);
 
   const recipePath = resolve(root, project.recipe);
@@ -173,15 +183,17 @@ async function githubRelease(project) {
   return { version, digests };
 }
 
-async function npmRelease(name) {
-  const { version, dist } = await getJSON(`https://registry.npmjs.org/${name}/latest`, {
+async function npmRelease({ npm: name, sums }) {
+  const { version } = await getJSON(`https://registry.npmjs.org/${name}/latest`, {
     "User-Agent": headers["User-Agent"],
   });
   if (!/^\d+\.\d+\.\d+$/.test(version)) {
     throw new Error(`${name} latest npm version is not a stable semantic version: ${version}`);
   }
-  const archive = await assetSHA256({ name: `${name}-${version}.tgz`, browser_download_url: dist.tarball });
-  return { version, digests: { archive } };
+  const response = await fetch(sums(version), { headers: { "User-Agent": headers["User-Agent"] } });
+  if (!response.ok) throw new Error(`Request failed (${response.status}): ${sums(version)}`);
+  const lines = (await response.text()).trim().split("\n").map((line) => line.split(/\s+/));
+  return { version, digests: Object.fromEntries(lines.map(([digest, file]) => [file, digest])) };
 }
 
 async function getJSON(url, requestHeaders = headers) {

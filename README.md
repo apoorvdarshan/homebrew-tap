@@ -25,10 +25,9 @@ GitHub Release assets with SHA-256 verification.
 `macbook-24x7-agents` is a command-line tool, not an app. Run `mac24x7 on` after
 installing it, and `mac24x7 off` before uninstalling it.
 
-`fud-ai` lets AI apps on your computer use the Fud AI calorie tracker on your
-phone. It needs Fud AI 9.3.0 or newer on an iPhone or Android phone. Run
-`fud-ai connect` to connect it, then follow the
-[setup guide](https://www.fud-ai.app/guides/connect-computer).
+`fud-ai` is the Fud AI calorie tracker for your browser (`fud-ai web`) and
+terminal (`fud-ai tui`). It works with or without the phone app. See the
+[guide](https://www.fud-ai.app/guides/fud-ai-on-your-computer).
 
 ## Upgrade
 
@@ -72,7 +71,7 @@ an existing version. Investigate those changes before editing a package.
 - [MacBook 24x7 Agents](https://github.com/apoorvdarshan/macbook-24x7-agents)
 - [DesktopWorm](https://github.com/apoorvdarshan/DesktopWorm)
 - [Review desk](https://github.com/apoorvdarshan/review-desk)
-- [Fud AI](https://github.com/apoorvdarshan/fud-ai/tree/main/plugins/fud-ai/server)
+- [Fud AI](https://github.com/apoorvdarshan/fud-ai/tree/main/computer)
 
 Coincide and dot-bridge also import `scripts/mac-release.mjs` from this checkout
 for their local maintainer commands. This helper runs only when a maintainer
