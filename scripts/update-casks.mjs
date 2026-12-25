@@ -82,6 +82,17 @@ const projects = [
     },
     update: updateUniversal,
   },
+  {
+    npm: "fud-ai",
+    recipe: "Formula/fud-ai.rb",
+    update(content, version, digests) {
+      return replaceOnce(
+        replaceOnce(content, /fud-ai-\d+\.\d+\.\d+\.tgz/, `fud-ai-${version}.tgz`),
+        /sha256 "[a-f0-9]{64}"/,
+        `sha256 "${digests.archive}"`,
+      );
+    },
+  },
 ];
 
 // A formula has its version only in the download URL.
@@ -112,31 +123,16 @@ if (!selected.length) throw new Error("Unknown package");
 let changed = false;
 
 for (const project of selected) {
-  const release = await getJSON(
-    `https://api.github.com/repos/${project.repository}/releases/latest`,
-  );
-  const version = release.tag_name?.match(/^v(\d+\.\d+\.\d+)$/)?.[1];
-  if (!version) {
-    throw new Error(
-      `${project.repository} latest tag is not a stable semantic version: ${release.tag_name}`,
-    );
-  }
-
-  const digests = {};
-  for (const [key, assetName] of Object.entries(project.assets(version))) {
-    const asset = release.assets.find((candidate) => candidate.name === assetName);
-    if (!asset) {
-      throw new Error(`${project.repository} is missing release asset ${assetName}`);
-    }
-    digests[key] = await assetSHA256(asset);
-  }
+  const { version, digests } = project.npm
+    ? await npmRelease(project.npm)
+    : await githubRelease(project);
 
   const recipePath = resolve(root, project.recipe);
   const before = await readFile(recipePath, "utf8");
   const after = project.update(before, version, digests);
   // Casks declare a version; formulae only have it in the download URL.
   const current = before.match(
-    /version "(\d+\.\d+\.\d+)"|releases\/download\/v(\d+\.\d+\.\d+)\//,
+    /version "(\d+\.\d+\.\d+)"|releases\/download\/v(\d+\.\d+\.\d+)\/|-(\d+\.\d+\.\d+)\.tgz/,
   )?.slice(1).find(Boolean);
   if (!current || current.localeCompare(version, "en", { numeric: true }) > 0) {
     throw new Error(`Refusing to downgrade ${project.recipe} from ${current} to ${version}`);
@@ -155,10 +151,43 @@ for (const project of selected) {
 
 console.log(changed ? "Homebrew package updates written." : "All packages are already current.");
 
+async function githubRelease(project) {
+  const release = await getJSON(
+    `https://api.github.com/repos/${project.repository}/releases/latest`,
+  );
+  const version = release.tag_name?.match(/^v(\d+\.\d+\.\d+)$/)?.[1];
+  if (!version) {
+    throw new Error(
+      `${project.repository} latest tag is not a stable semantic version: ${release.tag_name}`,
+    );
+  }
+
+  const digests = {};
+  for (const [key, assetName] of Object.entries(project.assets(version))) {
+    const asset = release.assets.find((candidate) => candidate.name === assetName);
+    if (!asset) {
+      throw new Error(`${project.repository} is missing release asset ${assetName}`);
+    }
+    digests[key] = await assetSHA256(asset);
+  }
+  return { version, digests };
+}
+
+async function npmRelease(name) {
+  const { version, dist } = await getJSON(`https://registry.npmjs.org/${name}/latest`, {
+    "User-Agent": headers["User-Agent"],
+  });
+  if (!/^\d+\.\d+\.\d+$/.test(version)) {
+    throw new Error(`${name} latest npm version is not a stable semantic version: ${version}`);
+  }
+  const archive = await assetSHA256({ name: `${name}-${version}.tgz`, browser_download_url: dist.tarball });
+  return { version, digests: { archive } };
+}
+
 async function getJSON(url, requestHeaders = headers) {
   const response = await fetch(url, { headers: requestHeaders });
   if (!response.ok) {
-    throw new Error(`GitHub API request failed (${response.status}): ${url}`);
+    throw new Error(`Request failed (${response.status}): ${url}`);
   }
   return response.json();
 }
