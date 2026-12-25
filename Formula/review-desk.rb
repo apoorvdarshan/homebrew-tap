@@ -3,8 +3,8 @@ class ReviewDesk < Formula
 
   desc "App Store and Google Play reviews of your apps on one local page"
   homepage "https://github.com/apoorvdarshan/review-desk"
-  url "https://github.com/apoorvdarshan/review-desk/releases/download/v1.0.1/review_desk-1.0.1.tar.gz"
-  sha256 "8702a50867595e13a7984f16395bb1a53a789d0e9d3d1a22845056ca02121c6d"
+  url "https://github.com/apoorvdarshan/review-desk/releases/download/v1.0.2/review_desk-1.0.2.tar.gz"
+  sha256 "70b3bb8f5de3aa01d220462f4477ae73a24a6ce2e71c4ff18379aebae20da412"
   license "MIT"
 
   livecheck do
