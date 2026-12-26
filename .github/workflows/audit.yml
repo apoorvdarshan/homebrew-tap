@@ -23,13 +23,13 @@ jobs:
         run: brew trust apoorvdarshan/tap
 
       - name: Check cask style
-        run: brew style --cask apoorvdarshan/tap/tethershot apoorvdarshan/tap/browser-cookie-bridge apoorvdarshan/tap/dot-bridge apoorvdarshan/tap/coincide apoorvdarshan/tap/desktopworm
+        run: brew style --cask apoorvdarshan/tap/tethershot apoorvdarshan/tap/browser-cookie-bridge apoorvdarshan/tap/dot-bridge apoorvdarshan/tap/coincide apoorvdarshan/tap/desktopworm apoorvdarshan/tap/prepay-bar
 
       - name: Audit casks
-        run: brew audit --strict --online --cask apoorvdarshan/tap/tethershot apoorvdarshan/tap/browser-cookie-bridge apoorvdarshan/tap/dot-bridge apoorvdarshan/tap/coincide apoorvdarshan/tap/desktopworm
+        run: brew audit --strict --online --cask apoorvdarshan/tap/tethershot apoorvdarshan/tap/browser-cookie-bridge apoorvdarshan/tap/dot-bridge apoorvdarshan/tap/coincide apoorvdarshan/tap/desktopworm apoorvdarshan/tap/prepay-bar
 
       - name: Check latest releases
-        run: brew livecheck --cask apoorvdarshan/tap/tethershot apoorvdarshan/tap/browser-cookie-bridge apoorvdarshan/tap/dot-bridge apoorvdarshan/tap/coincide apoorvdarshan/tap/desktopworm
+        run: brew livecheck --cask apoorvdarshan/tap/tethershot apoorvdarshan/tap/browser-cookie-bridge apoorvdarshan/tap/dot-bridge apoorvdarshan/tap/coincide apoorvdarshan/tap/desktopworm apoorvdarshan/tap/prepay-bar
 
       - name: Check formulae
         run: |

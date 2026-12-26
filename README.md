@@ -13,6 +13,7 @@ brew install --cask apoorvdarshan/tap/browser-cookie-bridge
 brew install --cask apoorvdarshan/tap/dot-bridge
 brew install --cask apoorvdarshan/tap/coincide
 brew install --cask apoorvdarshan/tap/desktopworm
+brew install --cask apoorvdarshan/tap/prepay-bar
 brew install apoorvdarshan/tap/macbook-24x7-agents
 brew install apoorvdarshan/tap/hannya
 brew install apoorvdarshan/tap/review-desk
@@ -36,7 +37,8 @@ brew update
 brew upgrade --cask --greedy tethershot browser-cookie-bridge coincide
 ```
 
-To upgrade dot-bridge or DesktopWorm, run `brew upgrade --cask dot-bridge desktopworm`.
+To upgrade dot-bridge, DesktopWorm or Prepay Bar, run
+`brew upgrade --cask dot-bridge desktopworm prepay-bar`.
 For Review desk, run `brew upgrade review-desk`. For the 24x7 tool, run
 `brew upgrade macbook-24x7-agents`, then `mac24x7 status`. For Fud AI, run
 `brew upgrade fud-ai`.
@@ -79,3 +81,4 @@ invokes an app's release script. See the release instructions in each app:
 
 - [Coincide](https://github.com/apoorvdarshan/coincide/blob/main/scripts/RELEASE.md)
 - [dot-bridge](https://github.com/apoorvdarshan/dot-bridge/blob/master/scripts/RELEASE.md)
+- [Prepay Bar](https://github.com/apoorvdarshan/prepay-bar/blob/main/scripts/RELEASE.md)

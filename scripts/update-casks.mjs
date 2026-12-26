@@ -83,6 +83,14 @@ const projects = [
     update: updateUniversal,
   },
   {
+    repository: "apoorvdarshan/prepay-bar",
+    recipe: "Casks/prepay-bar.rb",
+    assets(version) {
+      return { universal: `Prepay-Bar-${version}.dmg` };
+    },
+    update: updateUniversal,
+  },
+  {
     // Its GitHub repository also has the phone apps' releases, so npm says which version is the latest.
     npm: "fud-ai",
     recipe: "Formula/fud-ai.rb",
