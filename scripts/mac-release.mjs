@@ -42,7 +42,10 @@ async function download(url) {
 }
 
 function cask(name) {
-  const file = api(`repos/${tap}/contents/Casks/${name}.rb?ref=main`);
+  const path = `Casks/${name}.rb`;
+  // A first release has no cask yet.
+  if (!api(`repos/${tap}/contents/Casks?ref=main`).some(f => f.path === path)) return {};
+  const file = api(`repos/${tap}/contents/${path}?ref=main`);
   const body = Buffer.from(file.content, "base64").toString();
   const field = key => body.match(new RegExp(`^  ${key} "([^"]+)"`, "m"))?.[1];
   const version = field("version");
@@ -51,6 +54,7 @@ function cask(name) {
 
 function syncCask(name, expected, publish) {
   const current = cask(name);
+  assert(current.version, `Add Casks/${name}.rb to the tap (sha256 ${expected.sha256}), then run this again`);
   if (publish && current.version !== expected.version) {
     const result = text("gh", "workflow", "run", "update-casks.yml", "-R", tap,
       "--ref", "main", "-f", `cask=${name}`);
@@ -119,7 +123,12 @@ export async function release(app) {
     return;
   }
 
-  const metadata = async () => JSON.parse(await download(`${registry}/${app.pkg}`));
+  const metadata = async () => {
+    // A first release has no npm package yet.
+    const { status } = await fetch(`${registry}/${app.pkg}`, { cache: "no-store" });
+    if (status === 404) return { versions: {}, "dist-tags": {} };
+    return JSON.parse(await download(`${registry}/${app.pkg}`));
+  };
   const latest = () => api(`repos/${repo}/releases/latest`);
   const tagCommit = () => text("git", "ls-remote", "--refs", `https://github.com/${repo}.git`,
     `refs/tags/${tag}`).split(/\s/)[0];
@@ -170,7 +179,8 @@ export async function release(app) {
     const matches = releases.filter(r => r.tag_name === tag);
     assert(matches.length <= 1, "Duplicate releases");
     let r = matches[0];
-    for (const old of [latest().tag_name.slice(1), meta["dist-tags"].latest, cask(app.name).version]) {
+    const released = releases.some(x => !x.draft && !x.prerelease) ? latest().tag_name.slice(1) : undefined;
+    for (const old of [released, meta["dist-tags"].latest, cask(app.name).version].filter(Boolean)) {
       assert(stable.test(old) && version.localeCompare(old, "en", { numeric: true }) >= 0,
         `Cannot release ${version} over ${old}`);
     }
