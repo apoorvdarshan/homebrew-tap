@@ -1,28 +1,28 @@
 class FudAi < Formula
   desc "Calorie tracker for your browser and terminal, with your own AI"
   homepage "https://www.fud-ai.app"
-  version "2.2.0"
+  version "2.2.1"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.0/fud-ai-macos-arm64.tar.gz"
-      sha256 "ad4a2531587c5f44bbbf21852829268c8a9f8639f326e001e9c7b28175b1f4a5"
+      url "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.1/fud-ai-macos-arm64.tar.gz"
+      sha256 "3a9849802f61de98a00a2573e68ade71e92488caff1306b390bf135e6936b6a1"
     end
     on_intel do
-      url "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.0/fud-ai-macos-x64.tar.gz"
-      sha256 "bb31517e2049b6e41dafa85f605d5815414674cbe3fb3e964c6379b3b7624857"
+      url "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.1/fud-ai-macos-x64.tar.gz"
+      sha256 "b1ceff9049f9aeb7b759457502812dc055b44f549fcf23ae233c2f917f052503"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.0/fud-ai-linux-arm64.tar.gz"
-      sha256 "f8f53055b3147c93cd566905c26ae5b529ea46e454f6a9063994891d54172bc3"
+      url "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.1/fud-ai-linux-arm64.tar.gz"
+      sha256 "35aa94de1df2bca607d9d459a0ae00d396481016eebb5d41c9980674da1b855f"
     end
     on_intel do
-      url "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.0/fud-ai-linux-x64.tar.gz"
-      sha256 "542ac56dd9e134aa3d016d21b879155a46f4e4818e5cced3bfcf73df1cd6f3b1"
+      url "https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v2.2.1/fud-ai-linux-x64.tar.gz"
+      sha256 "0241f164ac63930f58962c28853cbd4742f0683703d61ca51cbaa588bbf1b0e2"
     end
   end
 
