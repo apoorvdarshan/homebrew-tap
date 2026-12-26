@@ -1,6 +1,6 @@
 cask "prepay-bar" do
-  version "1.0.0"
-  sha256 "f1ad936c4ba400da081015247ef5d655776a587b594f08eb5ff990ca661a8aa1"
+  version "1.0.1"
+  sha256 "7845f14ffa979f473079e25c19777294b26ceaae1ef942ea4e734120734a60f5"
 
   url "https://github.com/apoorvdarshan/prepay-bar/releases/download/v#{version}/Prepay-Bar-#{version}.dmg"
   name "Prepay Bar"
