@@ -90,27 +90,6 @@ const projects = [
     },
     update: updateUniversal,
   },
-  {
-    // Its GitHub repository also has the phone apps' releases, so npm says which version is the latest.
-    npm: "fud-ai",
-    recipe: "Formula/fud-ai.rb",
-    sums: (version) => `https://github.com/apoorvdarshan/fud-ai/releases/download/computer-v${version}/SHA256SUMS`,
-    update(content, version, digests) {
-      let updated = replaceOnce(content, /version "[^"]+"/, `version "${version}"`);
-      for (const system of ["macos", "linux"]) {
-        for (const cpu of ["arm64", "x64"]) {
-          const file = `fud-ai-${system}-${cpu}.tar.gz`;
-          if (!digests[file]) throw new Error(`fud-ai ${version} has no checksum for ${file}`);
-          updated = replaceOnce(
-            updated,
-            new RegExp(`computer-v\\d+\\.\\d+\\.\\d+/${file.replaceAll(".", "\\.")}"(\\s+)sha256 "[a-f0-9]{64}"`),
-            `computer-v${version}/${file}"$1sha256 "${digests[file]}"`,
-          );
-        }
-      }
-      return updated;
-    },
-  },
 ];
 
 // A formula has its version only in the download URL.
@@ -141,9 +120,7 @@ if (!selected.length) throw new Error("Unknown package");
 let changed = false;
 
 for (const project of selected) {
-  const { version, digests } = project.npm
-    ? await npmRelease(project)
-    : await githubRelease(project);
+  const { version, digests } = await githubRelease(project);
 
   const recipePath = resolve(root, project.recipe);
   const before = await readFile(recipePath, "utf8");
@@ -191,21 +168,8 @@ async function githubRelease(project) {
   return { version, digests };
 }
 
-async function npmRelease({ npm: name, sums }) {
-  const { version } = await getJSON(`https://registry.npmjs.org/${name}/latest`, {
-    "User-Agent": headers["User-Agent"],
-  });
-  if (!/^\d+\.\d+\.\d+$/.test(version)) {
-    throw new Error(`${name} latest npm version is not a stable semantic version: ${version}`);
-  }
-  const response = await fetch(sums(version), { headers: { "User-Agent": headers["User-Agent"] } });
-  if (!response.ok) throw new Error(`Request failed (${response.status}): ${sums(version)}`);
-  const lines = (await response.text()).trim().split("\n").map((line) => line.split(/\s+/));
-  return { version, digests: Object.fromEntries(lines.map(([digest, file]) => [file, digest])) };
-}
-
-async function getJSON(url, requestHeaders = headers) {
-  const response = await fetch(url, { headers: requestHeaders });
+async function getJSON(url) {
+  const response = await fetch(url, { headers });
   if (!response.ok) {
     throw new Error(`Request failed (${response.status}): ${url}`);
   }

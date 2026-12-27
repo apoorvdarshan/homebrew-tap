@@ -17,7 +17,6 @@ brew install --cask apoorvdarshan/tap/prepay-bar
 brew install apoorvdarshan/tap/macbook-24x7-agents
 brew install apoorvdarshan/tap/hannya
 brew install apoorvdarshan/tap/review-desk
-brew install apoorvdarshan/tap/fud-ai
 ```
 
 The Casks install their application into `/Applications` and use immutable
@@ -26,9 +25,8 @@ GitHub Release assets with SHA-256 verification.
 `macbook-24x7-agents` is a command-line tool, not an app. Run `mac24x7 on` after
 installing it, and `mac24x7 off` before uninstalling it.
 
-`fud-ai` is the Fud AI calorie tracker for your browser (`fud-ai web`) and
-terminal (`fud-ai tui`). It works with or without the phone app. See the
-[guide](https://www.fud-ai.app/guides/fud-ai-on-your-computer).
+Fud AI is in Homebrew itself now: `brew install fud-ai`. A copy from this tap
+moves there with the next `brew update`, and the diary stays.
 
 ## Upgrade
 
@@ -40,8 +38,7 @@ brew upgrade --cask --greedy tethershot browser-cookie-bridge coincide
 To upgrade dot-bridge, DesktopWorm or Prepay Bar, run
 `brew upgrade --cask dot-bridge desktopworm prepay-bar`.
 For Review desk, run `brew upgrade review-desk`. For the 24x7 tool, run
-`brew upgrade macbook-24x7-agents`, then `mac24x7 status`. For Fud AI, run
-`brew upgrade fud-ai`.
+`brew upgrade macbook-24x7-agents`, then `mac24x7 status`.
 TetherShot, Browser Cookie Bridge and Coincide also include their own signed update checkers. Homebrew marks them as
 self-updating Casks, so `--greedy` includes them in an explicit Homebrew
 upgrade.
@@ -61,7 +58,7 @@ brew uninstall --zap --cask browser-cookie-bridge
 
 ## Maintenance
 
-The tap checks upstream GitHub releases (npm for Fud AI) every six hours and updates package
+The tap checks upstream GitHub releases every six hours and updates package
 versions and SHA-256 digests when a stable release changes. Run **Audit Homebrew Packages**
 manually in GitHub Actions to check style, audit results, and livecheck.
 To update one package immediately, run **Update Homebrew Packages** with
@@ -73,7 +70,6 @@ an existing version. Investigate those changes before editing a package.
 - [MacBook 24x7 Agents](https://github.com/apoorvdarshan/macbook-24x7-agents)
 - [DesktopWorm](https://github.com/apoorvdarshan/DesktopWorm)
 - [Review desk](https://github.com/apoorvdarshan/review-desk)
-- [Fud AI](https://github.com/apoorvdarshan/fud-ai/tree/main/computer)
 
 Coincide and dot-bridge also import `scripts/mac-release.mjs` from this checkout
 for their local maintainer commands. This helper runs only when a maintainer
