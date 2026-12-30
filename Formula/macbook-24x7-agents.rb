@@ -1,8 +1,8 @@
 class Macbook24x7Agents < Formula
   desc "Keep a MacBook awake for AI agents with the lid closed and display off"
   homepage "https://github.com/apoorvdarshan/macbook-24x7-agents"
-  url "https://github.com/apoorvdarshan/macbook-24x7-agents/releases/download/v1.2.0/macbook-24x7-agents-1.2.0.tar.gz"
-  sha256 "b07507c8842df7bece9da98bfc2f70a1bd0c2a6e36d782e03d8ff52c2926df47"
+  url "https://github.com/apoorvdarshan/macbook-24x7-agents/releases/download/v1.3.0/macbook-24x7-agents-1.3.0.tar.gz"
+  sha256 "e30fd1c532cb6911900cd2c4b99f4be9a1ffe24d5ad5ab0e45268e47b5d6ef49"
   license "MIT"
 
   livecheck do
