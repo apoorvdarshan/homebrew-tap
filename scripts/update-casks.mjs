@@ -67,6 +67,14 @@ const projects = [
     update: updateFormula("macbook-24x7-agents"),
   },
   {
+    repository: "apoorvdarshan/macbook-24x7-agents",
+    recipe: "Casks/mac24x7.rb",
+    assets() {
+      return { universal: "Mac24x7.dmg" };
+    },
+    update: updateUniversal,
+  },
+  {
     repository: "apoorvdarshan/review-desk",
     recipe: "Formula/review-desk.rb",
     assets(version) {

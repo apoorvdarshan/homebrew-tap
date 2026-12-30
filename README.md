@@ -14,6 +14,7 @@ brew install --cask apoorvdarshan/tap/dot-bridge
 brew install --cask apoorvdarshan/tap/coincide
 brew install --cask apoorvdarshan/tap/desktopworm
 brew install --cask apoorvdarshan/tap/prepay-bar
+brew install --cask apoorvdarshan/tap/mac24x7
 brew install apoorvdarshan/tap/macbook-24x7-agents
 brew install apoorvdarshan/tap/hannya
 brew install apoorvdarshan/tap/review-desk
@@ -22,8 +23,9 @@ brew install apoorvdarshan/tap/review-desk
 The Casks install their application into `/Applications` and use immutable
 GitHub Release assets with SHA-256 verification.
 
-`macbook-24x7-agents` is a command-line tool, not an app. Run `mac24x7 on` after
-installing it, and `mac24x7 off` before uninstalling it.
+`mac24x7` is an app that includes the `mac24x7` command. `macbook-24x7-agents` is only
+the command: run `mac24x7 on` after installing it. Install one of them, and run
+`mac24x7 off` before uninstalling it.
 
 Fud AI is in Homebrew itself now: `brew install fud-ai`. A copy from this tap
 moves there with the next `brew update`, and the diary stays.
@@ -35,8 +37,8 @@ brew update
 brew upgrade --cask --greedy tethershot browser-cookie-bridge coincide
 ```
 
-To upgrade dot-bridge, DesktopWorm or Prepay Bar, run
-`brew upgrade --cask dot-bridge desktopworm prepay-bar`.
+To upgrade dot-bridge, DesktopWorm, Prepay Bar or Mac24x7, run
+`brew upgrade --cask dot-bridge desktopworm prepay-bar mac24x7`.
 For Review desk, run `brew upgrade review-desk`. For the 24x7 tool, run
 `brew upgrade macbook-24x7-agents`, then `mac24x7 status`.
 TetherShot, Browser Cookie Bridge and Coincide also include their own signed update checkers. Homebrew marks them as
