@@ -1,10 +1,10 @@
 cask "mac24x7" do
-  version "1.2.0"
-  sha256 "c6d467a54d6ebce5da885563c4288de8a8f7f07202369a0c6138879d83c3201f"
+  version "1.3.0"
+  sha256 "33da791c4a1dd8ce5d015b24d14032be7eb65bbf43f3142242052e4c0a9c1319"
 
   url "https://github.com/apoorvdarshan/macbook-24x7-agents/releases/download/v#{version}/Mac24x7.dmg"
   name "Mac24x7"
-  desc "Keeps a MacBook running with the lid closed or everything black"
+  desc "Keeps a MacBook running with the lid closed and the display off"
   homepage "https://mac24x7.apoorvdarshan.com/"
 
   livecheck do
