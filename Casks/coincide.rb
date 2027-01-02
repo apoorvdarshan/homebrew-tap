@@ -1,11 +1,11 @@
 cask "coincide" do
-  version "0.3.3"
-  sha256 "51f15fd7ba3e663b621c007180acdc02d05dced93ab607537ad577c5569cbbc2"
+  version "0.3.4"
+  sha256 "ba2fb77009fdd22351129dce0233783606aa2aad3a2fdde2e6d0dfc0183c403a"
 
   url "https://github.com/apoorvdarshan/coincide/releases/download/v#{version}/Coincide-#{version}.dmg"
   name "Coincide"
   desc "AI spam filter for Apple Mail"
-  homepage "https://coincide.dev/"
+  homepage "https://coincide.apoorvdarshan.com/"
 
   livecheck do
     url :url
